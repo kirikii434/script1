@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roblox Script Hub - Bibliothèque Complète</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = { darkMode: 'class', theme: { extend: { colors: { dark: { 950: '#030303', 900: '#09090b', 800: '#18181b', 750: '#202024' } } } } }
+    </script>
+</head>
+<body class="bg-dark-900 text-gray-100 min-h-screen">
+
+    <header class="border-b border-dark-700 bg-dark-950/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+            <button onclick="goHome()" class="flex items-center space-x-3">
+                <div class="bg-gradient-to-tr from-purple-600 to-pink-500 p-2 rounded-lg text-white"><i data-lucide="terminal" class="w-5 h-5"></i></div>
+                <span class="font-bold tracking-wider">ROBLOX SCRIPT HUB</span>
+            </button>
+            <button onclick="toggleMenu()" class="p-2 hover:bg-dark-800 rounded-xl transition"><i data-lucide="menu"></i></button>
+        </div>
+    </header>
+
+    <div id="sideMenu" class="fixed right-0 top-0 h-full w-72 bg-dark-800 border-l border-dark-700 transform translate-x-full transition-transform z-50 p-6 shadow-2xl">
+        <button onclick="toggleMenu()" class="mb-8"><i data-lucide="x"></i></button>
+        <div class="space-y-4">
+            <h3 class="font-bold text-gray-400">Navigation</h3>
+            <button onclick="goHome()" class="w-full text-left p-2 hover:bg-dark-750 rounded-lg">Catalogue</button>
+        </div>
+    </div>
+
+    <main id="app" class="max-w-7xl mx-auto px-4 py-12">
+        <!-- Contenu injecté -->
+    </main>
+
+    <script>
+        const robloxScripts = [
+            { id: 1, game: "Blox Fruits", initials: "BF", color: "from-blue-500 to-indigo-600", hubName: "Redz Hub", hasKey: true, bio: "Auto-farm, ESP Fruits, Sea Events", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/redzhub/bloxfruits/main/load.lua'))()" },
+            { id: 2, game: "Brookhaven RP", initials: "BH", color: "from-purple-600 to-pink-500", hubName: "Nytherune", hasKey: false, bio: "Hub d'administration complet", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/x/brookhaven/main/main.lua'))()" },
+            { id: 3, game: "Pet Simulator 99", initials: "PS", color: "from-green-500 to-emerald-600", hubName: "Griffin Hub", hasKey: true, bio: "Auto-farm et éclosion", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/griffin/ps99/main/loader.lua'))()" },
+            { id: 4, game: "Murder Mystery 2", initials: "M2", color: "from-purple-500 to-violet-600", hubName: "Swirl Hub", hasKey: true, bio: "ESP Rôles et couteaux", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/swirl/mm2/main/script.lua'))()" },
+            { id: 5, game: "Adopt Me", initials: "AM", color: "from-pink-300 to-rose-400", hubName: "AdoptScript", hasKey: false, bio: "Auto-farm pets", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/adoptme/main/script.lua'))()" },
+            { id: 6, game: "Doors", initials: "DR", color: "from-amber-500 to-yellow-600", hubName: "Vynixius", hasKey: true, bio: "ESP monstres", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/vynixius/doors/main/script.lua'))()" },
+            { id: 7, game: "Da Hood", initials: "DH", color: "from-rose-500 to-red-600", hubName: "Snoopy Hub", hasKey: true, bio: "Aimlock et combat", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/snoopy/dh/main/script.lua'))()" },
+            { id: 8, game: "Blade Ball", initials: "BB", color: "from-orange-400 to-red-500", hubName: "Swirl Hub", hasKey: true, bio: "Auto-parry", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/swirl/bladeball/main/script.lua'))()" },
+            { id: 9, game: "Arsenal", initials: "AR", color: "from-teal-500 to-cyan-600", hubName: "Midnight", hasKey: true, bio: "Aimbot FPS", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/midnight/arsenal/main/main.lua'))()" },
+            { id: 10, game: "Evade", initials: "EV", color: "from-blue-400 to-sky-500", hubName: "Babyhamsta", hasKey: true, bio: "Auto-revive", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/babyhamsta/evade/main/script.lua'))()" },
+            { id: 11, game: "Bee Swarm Sim", initials: "BS", color: "from-yellow-400 to-amber-500", hubName: "Kokonut", hasKey: true, bio: "Récolte auto", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/kokonut/bss/main/script.lua'))()" },
+            { id: 12, game: "Sol's RNG", initials: "SR", color: "from-amber-700 to-yellow-500", hubName: "SolHub", hasKey: true, bio: "Auto-roll", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/solrng/hub/main/script.lua'))()" },
+            { id: 13, game: "Tower Defense Sim", initials: "TD", color: "from-blue-600 to-teal-500", hubName: "TDS Admin", hasKey: false, bio: "Gains rapides", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/tds/admin/main/script.lua'))()" },
+            { id: 14, game: "Anime Vanguards", initials: "AV", color: "from-indigo-600 to-purple-700", hubName: "Vanguard", hasKey: true, bio: "Auto-farm", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/vanguard/av/main/script.lua'))()" },
+            { id: 15, game: "Infinite Yield", initials: "IY", color: "from-gray-600 to-slate-700", hubName: "Admin Univ", hasKey: false, bio: "Commandes admin", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/EdgeIY/infiniteyield/master/source'))()" },
+            { id: 16, game: "Muscle Legends", initials: "ML", color: "from-red-400 to-orange-500", hubName: "Muscle Hub", hasKey: false, bio: "Auto-train", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/muscle/hub/main/script.lua'))()" },
+            { id: 17, game: "Royale High", initials: "RH", color: "from-purple-300 to-pink-300", hubName: "RoyaleHub", hasKey: false, bio: "Auto-farm", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/royale/hub/main/script.lua'))()" },
+            { id: 18, game: "Jailbreak", initials: "JB", color: "from-blue-700 to-sky-600", hubName: "JB-Master", hasKey: true, bio: "Auto-rob", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/jb/master/main/script.lua'))()" },
+            { id: 19, game: "Mad City", initials: "MC", color: "from-cyan-500 to-blue-500", hubName: "MadEngine", hasKey: true, bio: "Aimlock", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/madcity/engine/main/script.lua'))()" },
+            { id: 20, game: "Phantom Forces", initials: "PF", color: "from-stone-600 to-gray-500", hubName: "PF-Hack", hasKey: true, bio: "Aimbot", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/pf/hack/main/script.lua'))()" },
+            { id: 21, game: "Typical Colors 2", initials: "TC", color: "from-orange-600 to-red-600", hubName: "TC2-Pro", hasKey: true, bio: "Cheat FPS", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/tc2/pro/main/script.lua'))()" },
+            { id: 22, game: "Super Golf", initials: "SG", color: "from-green-600 to-teal-500", hubName: "GolfPro", hasKey: false, bio: "Auto-trou", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/golf/pro/main/script.lua'))()" },
+            { id: 23, game: "Parkour", initials: "PK", color: "from-slate-600 to-zinc-700", hubName: "FreeRun", hasKey: false, bio: "Infinite jump", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/parkour/run/main/script.lua'))()" },
+            { id: 24, game: "Bloxburg", initials: "BB", color: "from-blue-400 to-purple-400", hubName: "BburgMod", hasKey: true, bio: "Auto-build", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/bloxburg/mod/main/script.lua'))()" },
+            { id: 25, game: "Piggy", initials: "PG", color: "from-rose-800 to-red-900", hubName: "PiggyHunt", hasKey: false, bio: "ESP Piggy", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/piggy/hunt/main/script.lua'))()" },
+            { id: 26, game: "Project Slayers", initials: "PSL", color: "from-indigo-900 to-blue-900", hubName: "SlayerHub", hasKey: true, bio: "Auto-farm", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/slayer/hub/main/script.lua'))()" },
+            { id: 27, game: "King Legacy", initials: "KL", color: "from-gold-500 to-amber-600", hubName: "KingMod", hasKey: true, bio: "Auto-farm", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/king/mod/main/script.lua'))()" },
+            { id: 28, game: "All Star Tower", initials: "AST", color: "from-blue-500 to-cyan-400", hubName: "AllStar", hasKey: true, bio: "Auto-place", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/allstar/tower/main/script.lua'))()" },
+            { id: 29, game: "Fruit Battle", initials: "FB", color: "from-orange-500 to-yellow-400", hubName: "FruitGen", hasKey: true, bio: "Combos", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/fruit/gen/main/script.lua'))()" },
+            { id: 30, game: "Combat Warriors", initials: "CW", color: "from-red-900 to-black", hubName: "CW-Kill", hasKey: true, bio: "Auto-kill", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/cw/kill/main/script.lua'))()" },
+            { id: 31, game: "Jujutsu Shenan.", initials: "JS", color: "from-black to-slate-900", hubName: "JujutsuHub", hasKey: true, bio: "Auto-combo", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/jujutsu/hub/main/script.lua'))()" },
+            { id: 32, game: "Strongest Battle", initials: "TSB", color: "from-yellow-600 to-amber-700", hubName: "StrongHub", hasKey: true, bio: "Combo", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/strong/hub/main/script.lua'))()" },
+            { id: 33, game: "Fisch", initials: "FI", color: "from-blue-600 to-cyan-500", hubName: "Oceanic", hasKey: true, bio: "Auto-fish", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/oceanic/fisch/main/script.lua'))()" },
+            { id: 34, game: "Dress To Impress", initials: "DTI", color: "from-pink-500 to-rose-600", hubName: "DTI Elite", hasKey: false, bio: "Auto-mode", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/dti/elite/main/script.lua'))()" },
+            { id: 35, game: "Dandy's World", initials: "DW", color: "from-orange-500 to-yellow-600", hubName: "DandyScript", hasKey: false, bio: "Auto-collect", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/dandy/script/main/script.lua'))()" },
+            { id: 36, game: "Slime RNG", initials: "SRN", color: "from-green-400 to-emerald-500", hubName: "SlimeGen", hasKey: true, bio: "Auto-spawn", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/slime/gen/main/script.lua'))()" },
+            { id: 37, game: "BedWars", initials: "BW", color: "from-violet-500 to-purple-600", hubName: "Vape V4", hasKey: true, bio: "Killaura", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/7granddadpgn/VapeV4ForRoblox/main/NewMainScript.lua'))()" },
+            { id: 38, game: "Bee Swarm Sim", initials: "BSS", color: "from-yellow-400 to-amber-500", hubName: "BeeHub", hasKey: true, bio: "Récolte", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/beehub/bss/main/script.lua'))()" },
+            { id: 39, game: "Blox Fruits v3", initials: "BF3", color: "from-indigo-600 to-purple-800", hubName: "GodHub", hasKey: true, bio: "Auto-farm", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/god/hub/main/script.lua'))()" },
+            { id: 40, game: "Blade Ball Pro", initials: "BP", color: "from-red-500 to-orange-500", hubName: "ProBall", hasKey: true, bio: "Parry", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/proball/blade/main/script.lua'))()" },
+            { id: 41, game: "Pet Sim X", initials: "PSX", color: "from-purple-500 to-blue-500", hubName: "PetXGen", hasKey: true, bio: "Auto-farm", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/petx/gen/main/script.lua'))()" },
+            { id: 42, game: "Brookhaven Admin", initials: "BA", color: "from-pink-500 to-purple-600", hubName: "AdminCity", hasKey: false, bio: "Admin", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/admin/city/main/script.lua'))()" },
+            { id: 43, game: "Adopt Me Pets", initials: "AP", color: "from-rose-400 to-pink-500", hubName: "PetAdopt", hasKey: false, bio: "Trading", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/adopt/pets/main/script.lua'))()" },
+            { id: 44, game: "Universal Hub", initials: "UH", color: "from-gray-800 to-gray-950", hubName: "Global", hasKey: false, bio: "Multi", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/global/hub/main/script.lua'))()" },
+            { id: 45, game: "Anime Defenders", initials: "AD", color: "from-indigo-500 to-purple-600", hubName: "Vortex", hasKey: true, bio: "Auto-raid", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/vortex/ad/main/script.lua'))()" },
+            { id: 46, game: "Pressure", initials: "PR", color: "from-slate-700 to-gray-800", hubName: "PressHub", hasKey: true, bio: "ESP", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/press/hub/main/script.lua'))()" },
+            { id: 47, game: "Doors Floor 2", initials: "D2", color: "from-purple-900 to-blue-900", hubName: "Floor2Hub", hasKey: true, bio: "Auto-win", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/floor2/hub/main/script.lua'))()" },
+            { id: 48, game: "Mining Sim", initials: "MS", color: "from-yellow-500 to-orange-500", hubName: "MinePro", hasKey: false, bio: "Auto-mine", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/mine/pro/main/script.lua'))()" },
+            { id: 49, game: "Car Crushers 2", initials: "CC", color: "from-red-700 to-red-900", hubName: "CarHub", hasKey: false, bio: "Auto-farm", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/car/hub/main/script.lua'))()" },
+            { id: 50, game: "Pizza Place", initials: "WPP", color: "from-yellow-400 to-yellow-600", hubName: "PizzaMod", hasKey: false, bio: "Argent", script: "loadstring(game:HttpGet('https://raw.githubusercontent.com/pizza/mod/main/script.lua'))()" }
+        ];
+
+        function toggleMenu() { document.getElementById('sideMenu').classList.toggle('translate-x-full'); }
+
+        function goHome() {
+            const app = document.getElementById('app');
+            app.innerHTML = `
+                <div class="mb-12 flex justify-center">
+                    <div class="w-full max-w-lg">
+                        <h1 class="text-3xl font-black mb-4 text-center">Catalogue des Scripts</h1>
+                        <input type="text" id="scriptSearch" placeholder="Rechercher un jeu..." class="w-full px-6 py-4 bg-dark-800 border border-dark-700 rounded-3xl focus:ring-2 focus:ring-purple-500 outline-none text-center">
+                    </div>
+                </div>
+                <div id="dynamicScriptsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+            `;
+            renderScripts();
+            document.getElementById('scriptSearch').addEventListener('input', (e) => renderScripts(e.target.value));
+        }
+
+        function renderScripts(filter = "") {
+            const container = document.getElementById('dynamicScriptsContainer');
+            const filtered = robloxScripts.filter(s => s.game.toLowerCase().includes(filter.toLowerCase()));
+            container.innerHTML = filtered.map(s => `
+                <div onclick="showDetail(${s.id})" class="cursor-pointer bg-dark-800 p-4 rounded-2xl border border-dark-700 hover:border-purple-500 transition group">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center font-bold text-white text-xs">${s.initials}</div>
+                        <div>
+                            <h3 class="font-bold text-sm">${s.game}</h3>
+                            <p class="text-[10px] text-gray-400">${s.hubName}</p>
+                        </div>
+                    </div>
+                    <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${s.hasKey ? 'bg-red-950/50 text-red-500 border border-red-900 shadow-[0_0_8px_rgba(239,68,68,0.2)]' : 'bg-green-950/50 text-green-500 border border-green-900 shadow-[0_0_8px_rgba(34,197,94,0.2)]'}">
+                        ${s.hasKey ? 'KEY REQUIRED' : 'NO KEY'}
+                    </span>
+                </div>
+            `).join('');
+        }
+
+        function showDetail(id) {
+            const s = robloxScripts.find(x => x.id === id);
+            document.getElementById('app').innerHTML = `
+                <div class="max-w-3xl mx-auto bg-dark-800 p-8 rounded-3xl border border-dark-700">
+                    <button onclick="goHome()" class="mb-6 flex items-center gap-2 text-purple-400"><i data-lucide="arrow-left"></i> Retour</button>
+                    <h1 class="text-4xl font-black mb-4">${s.game}</h1>
+                    <p class="text-gray-400 mb-6">${s.bio}</p>
+                    <div class="bg-dark-950 p-6 rounded-xl border border-dark-700 font-mono text-sm overflow-x-auto">
+                        <code class="text-purple-300 break-all" id="scriptCode">${s.script}</code>
+                    </div>
+                    <button onclick="copyScript()" class="mt-6 w-full bg-purple-600 py-3 rounded-xl font-bold hover:bg-purple-700 transition">Copier le script</button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function copyScript() {
+            const text = document.getElementById('scriptCode').innerText;
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(textArea);
+            alert('Script copié avec succès !');
+        }
+
+        window.onload = goHome;
+    </script>
+</body>
+</html>
